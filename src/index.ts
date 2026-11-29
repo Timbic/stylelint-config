@@ -5,7 +5,13 @@ import { vueOverride } from "./overrides.ts";
 type Plugins = Extract<Config["plugins"], unknown[]>;
 type Rules = Exclude<Config["rules"], undefined>;
 
-const defaultPlugins: Plugins = ["stylelint-no-unsupported-browser-features", "stylelint-order"];
+const bundledPlugins = new Set(["stylelint-no-unsupported-browser-features", "stylelint-order"]);
+
+function resolveBundledPlugin(plugin: NonNullable<Plugins>[number]) {
+	return typeof plugin === "string" && bundledPlugins.has(plugin) ? import.meta.resolve(plugin) : plugin;
+}
+
+const defaultPlugins: Plugins = ["stylelint-no-unsupported-browser-features", "stylelint-order"].map(resolveBundledPlugin);
 const defaultRules: Rules = {
 	"order/properties-order": propertyGroups,
 	"annotation-no-unknown": true,
@@ -143,7 +149,7 @@ export default function withTimbic(options?: Config): Config {
 
 	return {
 		...rest,
-		plugins: [...new Set([...defaultPlugins, ...((plugins as Plugins) ?? [])])],
+		plugins: [...new Set([...defaultPlugins, ...((plugins as Plugins) ?? []).map(resolveBundledPlugin)])],
 		rules: { ...defaultRules, ...rules },
 		overrides: [vueOverride, ...(overrides ?? [])],
 	};

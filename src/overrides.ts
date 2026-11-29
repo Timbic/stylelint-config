@@ -4,7 +4,7 @@ type Override = Exclude<Config["overrides"], undefined>[number];
 
 const vueOverride: Override = {
 	files: ["*.vue", "**/*.vue"],
-	customSyntax: "postcss-html",
+	customSyntax: import.meta.resolve("postcss-html"),
 	rules: {
 		"selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["deep", "global", "slotted"] }],
 		"selector-pseudo-element-no-unknown": [true, { ignorePseudoElements: ["v-deep", "v-global", "v-slotted"] }],
