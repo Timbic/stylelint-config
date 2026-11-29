@@ -43,7 +43,7 @@
 		"stylelint-order": "^9.0.0"
 	},
 	"devDependencies": {
-		"@timbic/eslint-config": "1.2.5",
+		"@timbic/eslint-config": "1.2.6",
 		"@timbic/prettier-config": "2.0.4",
 		"bumpp": "12.3.0",
 		"husky": "9.1.7",
