@@ -84,7 +84,6 @@ const defaultRules: Rules = {
 		{ message: (name: string) => `Expected custom property name "${name}" to be kebab-case` },
 	],
 	"declaration-block-no-redundant-longhand-properties": true,
-	"declaration-block-single-line-max-declarations": 1,
 	"declaration-empty-line-before": [
 		"always",
 		{ except: ["after-declaration", "first-nested"], ignore: ["after-comment", "inside-single-line-block"] },
