@@ -43,12 +43,12 @@
 		"stylelint-order": "^9.0.0"
 	},
 	"devDependencies": {
-		"@timbic/eslint-config": "1.2.7",
-		"@timbic/prettier-config": "2.0.5",
+		"@timbic/eslint-config": "1.2.8",
+		"@timbic/prettier-config": "2.0.6",
 		"bumpp": "12.3.0",
 		"husky": "9.1.7",
 		"lint-staged": "17.7.1",
-		"tsdown": "0.23.11",
+		"tsdown": "0.23.12",
 		"typescript": "6.0.3"
 	},
 	"lint-staged": {
